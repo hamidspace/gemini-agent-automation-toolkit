@@ -1,6 +1,6 @@
 # Gemini Agent Automation Toolkit
 
-[![tests](https://github.com/hamids-ai-automations/gemini-agent-automation-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/hamids-ai-automations/gemini-agent-automation-toolkit/actions/workflows/tests.yml)
+[![tests](https://github.com/hamidspace/gemini-agent-automation-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/hamidspace/gemini-agent-automation-toolkit/actions/workflows/tests.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -12,7 +12,7 @@ It is deliberately opinionated and dependency-light — a thin, testable layer o
 [`google-genai`](https://github.com/googleapis/python-genai) SDK instead of another framework.
 
 - Project page: **https://marvis.web.app/projects/gemini-agent-automation-toolkit.html**
-- Repository: **https://github.com/hamids-ai-automations/gemini-agent-automation-toolkit**
+- Repository: **https://github.com/hamidspace/gemini-agent-automation-toolkit**
 
 ---
 
