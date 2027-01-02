@@ -1,6 +1,6 @@
 # Gemini Agent Automation Toolkit
 
-[![tests](https://github.com/hamidspace/gemini-agent-automation-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/hamidspace/gemini-agent-automation-toolkit/actions/workflows/tests.yml)
+[![tests](https://github.com/hamidspace/gemini-agent-automation-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/hamidspace/gemini-agent-automation-toolkit/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -44,7 +44,7 @@ pip install gemini-agent-toolkit
 From source (development):
 
 ```bash
-git clone https://github.com/hamids-ai-automations/gemini-agent-automation-toolkit.git
+git clone https://github.com/hamidspace/gemini-agent-automation-toolkit.git
 cd gemini-agent-automation-toolkit
 python -m venv .venv
 .\.venv\Scripts\activate      # Windows
@@ -79,12 +79,10 @@ print(result.usage)  # token usage when the API reports it
 ```python
 from gemini_agent_toolkit import Agent, tool
 
-
 @tool
 def calculate_total(price: float, quantity: int) -> float:
     """Calculate a purchase total."""
     return price * quantity
-
 
 agent = Agent(
     name="Shopping Assistant",
@@ -105,7 +103,6 @@ Useful decorator options:
 @tool(requires_approval=True, approval_reason="Deletes user data")
 def delete_file(file_path: str) -> str: ...
 
-
 @tool(idempotent=True, timeout=5.0, tags=("files",))
 def read_file(file_path: str) -> str: ...
 ```
@@ -116,12 +113,10 @@ def read_file(file_path: str) -> str: ...
 from pydantic import BaseModel
 from gemini_agent_toolkit import Agent
 
-
 class ResearchResult(BaseModel):
     title: str
     summary: str
     key_points: list[str]
-
 
 agent = Agent(name="Research Agent", instructions="Produce structured research summaries.")
 result = agent.run("Explain the benefits of Python automation.", output_schema=ResearchResult)
@@ -153,7 +148,6 @@ an execution guard so a retry cannot silently run the same call twice. Exhausted
 ```python
 from gemini_agent_toolkit import Agent, tool, PendingPolicy
 
-
 @tool(requires_approval=True)
 def delete_file(file_path: str) -> str:
     """Delete a file after human approval."""
@@ -161,7 +155,6 @@ def delete_file(file_path: str) -> str:
 
     os.remove(file_path)
     return f"deleted {file_path}"
-
 
 agent = Agent(
     name="File Management Agent",
